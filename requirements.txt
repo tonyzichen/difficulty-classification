@@ -1,0 +1,6 @@
+# 先按实际设备安装 PyTorch，再安装以下通用依赖。
+transformers>=4.48,<5
+huggingface_hub>=0.34,<1
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
+tqdm>=4.67,<5

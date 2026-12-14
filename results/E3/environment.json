@@ -1,0 +1,12 @@
+{
+  "device": "mps",
+  "name": "arm64",
+  "precision": "float32",
+  "python": "3.12.16",
+  "torch": "2.15.0",
+  "cuda": null,
+  "transformers": "4.57.1",
+  "scikit_learn": "1.6.1",
+  "matplotlib": "3.10.3",
+  "total_memory_mib": null
+}

@@ -1,0 +1,1013 @@
+{
+  "version": 4,
+  "cleaning_version": 4,
+  "sources": {
+    "CJEval": {
+      "url": "https://github.com/SmileWHC/CJEval",
+      "revision": "590fb8f34239f642324b806b68374c303fe643bf"
+    },
+    "EduQS": {
+      "url": "https://huggingface.co/datasets/chaosY/EduQS",
+      "revision": "4221dc16bd9ca92a3bf6a3fc2741d0b9e664026a"
+    },
+    "K12": {
+      "url": "https://huggingface.co/datasets/lfaviate/China-K12-STEM-10K-CoT-Reasoning",
+      "revision": "3abd73c0876f3b3d4836599eecaeadd608ee1780"
+    }
+  },
+  "raw_files": [
+    {
+      "source": "CJEval",
+      "file": "train/train_初中信息技术.json",
+      "source_split": "train",
+      "lines": 1912,
+      "sha256": "7faa94d82e4f8082ffb865f1ab5d086af5ae1676787ce5becd40f5dcd0631a16"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中化学.json",
+      "source_split": "train",
+      "lines": 2264,
+      "sha256": "f5479154d7606fffd60cdf824be1324b41c6356229ba8fe5ad68a98daaa99710"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中历史.json",
+      "source_split": "train",
+      "lines": 2398,
+      "sha256": "d20f3642672966983fa45471d8cf673f7bff1c412a817ef44891614880e04fbd"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中地理.json",
+      "source_split": "train",
+      "lines": 2320,
+      "sha256": "d5da6e9308f1ceb49867b2ac7f8da148a0a222685da919c791dea0d3290349e3"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中数学.json",
+      "source_split": "train",
+      "lines": 2194,
+      "sha256": "cc144cc617c3e1f5d8470ae0b62b53cce3c1a2a058c57962904eb831579944f5"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中物理.json",
+      "source_split": "train",
+      "lines": 2258,
+      "sha256": "d4e225f0372ac331c5a798dc34236451e52cdef41802c9fe3ea61af03e09151f"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中生物.json",
+      "source_split": "train",
+      "lines": 2428,
+      "sha256": "6904c836c5a8e89edc747d9b32fe3f3af2309fdcd3aad7557b56ae390283492b"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中科学.json",
+      "source_split": "train",
+      "lines": 1275,
+      "sha256": "0ae80318795131a7dde7cd4680f2dbe3b5e03efceb39543afc0ce16b0a40c879"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中英语.json",
+      "source_split": "train",
+      "lines": 1785,
+      "sha256": "f1f2eade0c5093d90bc55154555fde2b20d0a9956ea8169f346f5d06d33dd820"
+    },
+    {
+      "source": "CJEval",
+      "file": "train/train_初中语文.json",
+      "source_split": "train",
+      "lines": 1986,
+      "sha256": "8b2c61f2ff260744e211341cb4b116659c5a6e4657c3a51f6a66517d7ba28e44"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中信息技术.json",
+      "source_split": "valid",
+      "lines": 216,
+      "sha256": "4fb1d65381a595e6cba2737e9835d1192368e35e3d930c985b7db6088db39cc7"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中化学.json",
+      "source_split": "valid",
+      "lines": 216,
+      "sha256": "27398e838458d1ce667d44395dd010f16e8f1d6de86e5a57e4abd43a5460964d"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中历史.json",
+      "source_split": "valid",
+      "lines": 225,
+      "sha256": "457395306b8b5a344b47d3eb2afe84c124fc4d101c2ec52d62036cb436f4a994"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中地理.json",
+      "source_split": "valid",
+      "lines": 234,
+      "sha256": "899474f3aa58f6021638073354fe2e140a30c9570d0658b8ef47d7a052184ef8"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中数学.json",
+      "source_split": "valid",
+      "lines": 200,
+      "sha256": "750faf7249adc34bee789a507e802ef94e489a624a81276d23b40465b7653914"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中物理.json",
+      "source_split": "valid",
+      "lines": 233,
+      "sha256": "b137d48368ba5b564b9b09108f504463b91891e1e2c542a838a8e5af828e8ba4"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中生物.json",
+      "source_split": "valid",
+      "lines": 230,
+      "sha256": "cc97c789b70014d023fc5d1ebc51a9fc29e9c0af29616272fd0abf9ebf5fbe84"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中科学.json",
+      "source_split": "valid",
+      "lines": 184,
+      "sha256": "2f28596ec7f62392906833fe64d25edd5da786219685d53e10915a508e0deb9a"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中英语.json",
+      "source_split": "valid",
+      "lines": 177,
+      "sha256": "8aafc7ee99d81e38bb6869dc2d01cfacccc0e8f09943704232289d7c266ca5d4"
+    },
+    {
+      "source": "CJEval",
+      "file": "valid/valid_初中语文.json",
+      "source_split": "valid",
+      "lines": 191,
+      "sha256": "6f842098d8f47e2d778060d98d57f81fffd864a5ce645b9633706e3b3ff77c28"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中信息技术.json",
+      "source_split": "test",
+      "lines": 289,
+      "sha256": "6dd8f2393e05e9bb3c2ba62b95307a13c5ab60d59f33aafafaf269163ea597e2"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中化学.json",
+      "source_split": "test",
+      "lines": 340,
+      "sha256": "4c4206d9ffc24573fd2c41d0217449e0d779670e771e26bc6c255f22ed68271d"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中历史.json",
+      "source_split": "test",
+      "lines": 338,
+      "sha256": "dea5d0181147cd22d2de875f134fb4768acb7a4c74d85e35d83d4529744a7d1a"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中地理.json",
+      "source_split": "test",
+      "lines": 346,
+      "sha256": "fd8c28d8c65e469e3f3e313a6dd8933cea89c061b45c77ca2d7aa5de7b8985ad"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中数学.json",
+      "source_split": "test",
+      "lines": 323,
+      "sha256": "c067d20a4c4bcc567d08fa189a184de31237393eb50783fe0326a1f9a91ca9f8"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中物理.json",
+      "source_split": "test",
+      "lines": 337,
+      "sha256": "15f917c1f4da43e7543ae28a9b3683b2859a568963212bc791b95607c4343d16"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中生物.json",
+      "source_split": "test",
+      "lines": 358,
+      "sha256": "d9edde9a158706c1fb114bac3d30e5d83f76d9d778ea314f720eab9dc64da4f9"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中科学.json",
+      "source_split": "test",
+      "lines": 277,
+      "sha256": "94f04d3170518411509c197ed2d5fbeca3fb7c010f1df5062913e1cefe3c1567"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中英语.json",
+      "source_split": "test",
+      "lines": 280,
+      "sha256": "1f72714cb2a6653e9f903237c39afe37715070e5e8e5425fca234be45674cf5a"
+    },
+    {
+      "source": "CJEval",
+      "file": "test/test_初中语文.json",
+      "source_split": "test",
+      "lines": 322,
+      "sha256": "1574042343d32a54475ff769950d3c75562ee756a10f5ecfa84f00cf1b3f51e8"
+    },
+    {
+      "source": "EduQS",
+      "file": "high_biology.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "d9f6235b838b2a1f8803b4eb621f4d75ac5d6e188a9ad62ae0d732af677522fe"
+    },
+    {
+      "source": "EduQS",
+      "file": "high_chemistry.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "02bb2d089f2a35e235a14c848056a1f7b76b6985cbf3397762574c4dea0c2ab9"
+    },
+    {
+      "source": "EduQS",
+      "file": "high_geography.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "fb4ba4e13f81b3967cdf377b2b4a51e8e462c3298d8b9d6afc448d59e73a38cf"
+    },
+    {
+      "source": "EduQS",
+      "file": "high_history.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "29736bfd7b70cdd742e4f26aa0f9ca41ad1000450d740ee1078ee9615f49cef6"
+    },
+    {
+      "source": "EduQS",
+      "file": "high_math.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "e9446429e711f1a2ff230b5941deb4bc247e952c51e22318df835d317087fc95"
+    },
+    {
+      "source": "EduQS",
+      "file": "high_physics.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "9e758f2c24bdf10812fd3b3a7b6b6e98cc02308c0cff55622e58a865d1f59af1"
+    },
+    {
+      "source": "EduQS",
+      "file": "middle_biology.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "05ebc685873a7ece3710052431dc89c840b7315b01aa657135c7c518e2ee8b00"
+    },
+    {
+      "source": "EduQS",
+      "file": "middle_chemistry.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "1954fc7964fa1b6536aafa5c6051ab70068dc41023ec763681cc4d9796a30fed"
+    },
+    {
+      "source": "EduQS",
+      "file": "middle_geography.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "ee3fc0ae64fd4aeea9dd3720964d9e86100f517da31a3af424f553baae52ef10"
+    },
+    {
+      "source": "EduQS",
+      "file": "middle_history.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "e0291231bd01863e0c70ace2eb467025a2bd454811d2408fa1712da0b5e1a94c"
+    },
+    {
+      "source": "EduQS",
+      "file": "middle_math.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "4d8317b0d7c249e06ce609bc775c7d6ad49d10a6c6bf21165d0c4a2c3278767e"
+    },
+    {
+      "source": "EduQS",
+      "file": "middle_physics.jsonl",
+      "source_split": "val",
+      "lines": 50,
+      "sha256": "8d10d259f51e4fda5b33019d3560f0fa59c9fc3594b7a51de959885359304aea"
+    },
+    {
+      "source": "K12",
+      "file": "train.jsonl",
+      "source_split": "train",
+      "lines": 9023,
+      "sha256": "621048400f083ab5719f221971ce77f14d5120675ad3696787471c25a56c9140"
+    },
+    {
+      "source": "K12",
+      "file": "validation.jsonl",
+      "source_split": "validation",
+      "lines": 501,
+      "sha256": "ea2ae476ec12f6c1b856df85078af34c65a90f1ce36c31ff54255fbc6cb9502a"
+    },
+    {
+      "source": "K12",
+      "file": "test.jsonl",
+      "source_split": "test",
+      "lines": 501,
+      "sha256": "72eab2a7698af9ca695be1b2a1ba26a96f15293a924dc4bf12c7668078943aab"
+    }
+  ],
+  "preprocessing": {
+    "version": 4,
+    "unknown_subject": "未知学科",
+    "unknown_question_type": "未知题型",
+    "length_warning_chars": 2400,
+    "input_format": "question_type_and_text"
+  },
+  "label_map": {
+    "version": 4,
+    "labels": [
+      "简单",
+      "中等",
+      "困难"
+    ],
+    "raw_to_level3": {
+      "容易": "简单",
+      "较易": "简单",
+      "一般": "中等",
+      "较难": "困难",
+      "困难": "困难"
+    },
+    "label2id": {
+      "简单": 0,
+      "中等": 1,
+      "困难": 2
+    },
+    "id2label": {
+      "0": "简单",
+      "1": "中等",
+      "2": "困难"
+    }
+  },
+  "source_label_map": {
+    "CJEval": {
+      "容易": "简单",
+      "较易": "简单",
+      "一般": "中等",
+      "较难": "困难",
+      "困难": "困难"
+    },
+    "EduQS": {
+      "basic": "简单",
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难",
+      "challenging": "困难"
+    },
+    "K12": {
+      "easy": "简单",
+      "medium": "中等",
+      "medium-hard": "困难",
+      "hard": "困难"
+    }
+  },
+  "review": {
+    "sha256": "d55137ba6b48622bb36b92f5ec7b23205b8ceb29bf6e2563b29c09cac5f8eb87",
+    "locked_group_ids": [
+      "K12/test.jsonl:153",
+      "K12/test.jsonl:188",
+      "K12/test.jsonl:197",
+      "K12/test.jsonl:57",
+      "K12/train.jsonl:1353",
+      "K12/train.jsonl:1514",
+      "K12/train.jsonl:1675",
+      "K12/train.jsonl:1786",
+      "K12/train.jsonl:1806",
+      "K12/train.jsonl:2051",
+      "K12/train.jsonl:2133",
+      "K12/train.jsonl:2392",
+      "K12/train.jsonl:2501",
+      "K12/train.jsonl:2812",
+      "K12/train.jsonl:2956",
+      "K12/train.jsonl:3122",
+      "K12/train.jsonl:3187",
+      "K12/train.jsonl:3206",
+      "K12/train.jsonl:3471",
+      "K12/train.jsonl:3811",
+      "K12/train.jsonl:3859",
+      "K12/train.jsonl:3887",
+      "K12/train.jsonl:4022",
+      "K12/train.jsonl:4120",
+      "K12/train.jsonl:4121",
+      "K12/train.jsonl:4299",
+      "K12/train.jsonl:4397",
+      "K12/train.jsonl:4442",
+      "K12/train.jsonl:4513",
+      "K12/train.jsonl:4763",
+      "K12/train.jsonl:4776",
+      "K12/train.jsonl:5086",
+      "K12/train.jsonl:512",
+      "K12/train.jsonl:5347",
+      "K12/train.jsonl:5462",
+      "K12/train.jsonl:552",
+      "K12/train.jsonl:5720",
+      "K12/train.jsonl:5795",
+      "K12/train.jsonl:5869",
+      "K12/train.jsonl:6069",
+      "K12/train.jsonl:6461",
+      "K12/train.jsonl:6548",
+      "K12/train.jsonl:6585",
+      "K12/train.jsonl:6703",
+      "K12/train.jsonl:6714",
+      "K12/train.jsonl:6900",
+      "K12/train.jsonl:6904",
+      "K12/train.jsonl:6922",
+      "K12/train.jsonl:74",
+      "K12/train.jsonl:7560",
+      "K12/train.jsonl:7793",
+      "K12/train.jsonl:7965",
+      "K12/train.jsonl:7980",
+      "K12/train.jsonl:8165",
+      "K12/train.jsonl:8176",
+      "K12/train.jsonl:8332",
+      "K12/train.jsonl:8635",
+      "K12/train.jsonl:8700",
+      "K12/train.jsonl:8724",
+      "K12/train.jsonl:8761",
+      "K12/train.jsonl:8847",
+      "K12/train.jsonl:8910",
+      "K12/train.jsonl:97",
+      "K12/train.jsonl:977",
+      "K12/validation.jsonl:125",
+      "K12/validation.jsonl:284",
+      "K12/validation.jsonl:481",
+      "K12/validation.jsonl:61",
+      "K12/validation.jsonl:78"
+    ],
+    "records": [
+      {
+        "sample_id": "K12/test.jsonl:153",
+        "group_id": "K12/test.jsonl:153",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/test.jsonl:188",
+        "group_id": "K12/test.jsonl:188",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/test.jsonl:197",
+        "group_id": "K12/test.jsonl:197",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/test.jsonl:57",
+        "group_id": "K12/test.jsonl:57",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:1353",
+        "group_id": "K12/train.jsonl:1353",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:1514",
+        "group_id": "K12/train.jsonl:1514",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:1675",
+        "group_id": "K12/train.jsonl:1675",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:1786",
+        "group_id": "K12/train.jsonl:1786",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:1806",
+        "group_id": "K12/train.jsonl:1806",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:2051",
+        "group_id": "K12/train.jsonl:2051",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:2133",
+        "group_id": "K12/train.jsonl:2133",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:2392",
+        "group_id": "K12/train.jsonl:2392",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:2501",
+        "group_id": "K12/train.jsonl:2501",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:2812",
+        "group_id": "K12/train.jsonl:2812",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:2956",
+        "group_id": "K12/train.jsonl:2956",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:3122",
+        "group_id": "K12/train.jsonl:3122",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:3187",
+        "group_id": "K12/train.jsonl:3187",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:3206",
+        "group_id": "K12/train.jsonl:3206",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:3471",
+        "group_id": "K12/train.jsonl:3471",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:3811",
+        "group_id": "K12/train.jsonl:3811",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:3859",
+        "group_id": "K12/train.jsonl:3859",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:3887",
+        "group_id": "K12/train.jsonl:3887",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4022",
+        "group_id": "K12/train.jsonl:4022",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4120",
+        "group_id": "K12/train.jsonl:4120",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4121",
+        "group_id": "K12/train.jsonl:4121",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4299",
+        "group_id": "K12/train.jsonl:4299",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4397",
+        "group_id": "K12/train.jsonl:4397",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4442",
+        "group_id": "K12/train.jsonl:4442",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4513",
+        "group_id": "K12/train.jsonl:4513",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4763",
+        "group_id": "K12/train.jsonl:4763",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:4776",
+        "group_id": "K12/train.jsonl:4776",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:5086",
+        "group_id": "K12/train.jsonl:5086",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:512",
+        "group_id": "K12/train.jsonl:512",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:5347",
+        "group_id": "K12/train.jsonl:5347",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:5462",
+        "group_id": "K12/train.jsonl:5462",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:552",
+        "group_id": "K12/train.jsonl:552",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:5720",
+        "group_id": "K12/train.jsonl:5720",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:5795",
+        "group_id": "K12/train.jsonl:5795",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:5869",
+        "group_id": "K12/train.jsonl:5869",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6069",
+        "group_id": "K12/train.jsonl:6069",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6461",
+        "group_id": "K12/train.jsonl:6461",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6548",
+        "group_id": "K12/train.jsonl:6548",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6585",
+        "group_id": "K12/train.jsonl:6585",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6703",
+        "group_id": "K12/train.jsonl:6703",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6714",
+        "group_id": "K12/train.jsonl:6714",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6900",
+        "group_id": "K12/train.jsonl:6900",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6904",
+        "group_id": "K12/train.jsonl:6904",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:6922",
+        "group_id": "K12/train.jsonl:6922",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:74",
+        "group_id": "K12/train.jsonl:74",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:7560",
+        "group_id": "K12/train.jsonl:7560",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:7793",
+        "group_id": "K12/train.jsonl:7793",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:7965",
+        "group_id": "K12/train.jsonl:7965",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:7980",
+        "group_id": "K12/train.jsonl:7980",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8165",
+        "group_id": "K12/train.jsonl:8165",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8176",
+        "group_id": "K12/train.jsonl:8176",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8332",
+        "group_id": "K12/train.jsonl:8332",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8635",
+        "group_id": "K12/train.jsonl:8635",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8700",
+        "group_id": "K12/train.jsonl:8700",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8724",
+        "group_id": "K12/train.jsonl:8724",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8761",
+        "group_id": "K12/train.jsonl:8761",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8847",
+        "group_id": "K12/train.jsonl:8847",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:8910",
+        "group_id": "K12/train.jsonl:8910",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:97",
+        "group_id": "K12/train.jsonl:97",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/train.jsonl:977",
+        "group_id": "K12/train.jsonl:977",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/validation.jsonl:125",
+        "group_id": "K12/validation.jsonl:125",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/validation.jsonl:284",
+        "group_id": "K12/validation.jsonl:284",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/validation.jsonl:481",
+        "group_id": "K12/validation.jsonl:481",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/validation.jsonl:61",
+        "group_id": "K12/validation.jsonl:61",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      },
+      {
+        "sample_id": "K12/validation.jsonl:78",
+        "group_id": "K12/validation.jsonl:78",
+        "status": "kept",
+        "reason": null,
+        "merged_into": null
+      }
+    ]
+  },
+  "seed": 42,
+  "target_split_ratios": {
+    "train": 0.8,
+    "valid": 0.1,
+    "test": 0.1
+  },
+  "split_counts": {
+    "train": 23200,
+    "valid": 2900,
+    "test": 2900
+  },
+  "split_ratios": {
+    "train": 0.8,
+    "valid": 0.1,
+    "test": 0.1
+  },
+  "split_sha256": {
+    "train": "27f16af4a050d06de710f89c2e77fe1b9366ec46702a14b070210d54e13ba418",
+    "valid": "ce89bd7fc9c42eded74b38b97e1c3d31c3a7c8bbc7efe3a2d2517eeb7a623ba5",
+    "test": "470cda94942f897f7f4cfc6922d82145b335712651b356eaacf4c2c6aa1bc655"
+  },
+  "near_threshold": 0.85,
+  "duplicate_decisions_sha256": null,
+  "artifacts": {
+    "data_quality.json": {
+      "sha256": "5a4d06928462ef6ae75bc11b399c9e1d3dbaac34f2288dc7aed3547a3ae6879f",
+      "lines": 261,
+      "records": 1
+    },
+    "duplicate_report.csv": {
+      "sha256": "85418190237d33781d0571c4c0e21b31bbece4c6048e4afbbfd4a8858de40ef8",
+      "lines": 23,
+      "records": 22
+    },
+    "label_review.csv": {
+      "sha256": "d6dbaf67570f66117aeaa460e74d97db0e00878b16902c8f7f23c9adfa3013ea",
+      "lines": 70,
+      "records": 69
+    },
+    "row_audit.csv": {
+      "sha256": "182efe277175ad10d27bc402145b7ca025ca915106cc3ee82e1c08bfed11e2de",
+      "lines": 36762,
+      "records": 36761
+    },
+    "split_manifest.csv": {
+      "sha256": "8d4e20df1c6365430507a2617bfb2381e5aba76ddfb37defd4f516da17cb9b53",
+      "lines": 29001,
+      "records": 29000
+    },
+    "test.jsonl": {
+      "sha256": "470cda94942f897f7f4cfc6922d82145b335712651b356eaacf4c2c6aa1bc655",
+      "lines": 2900,
+      "records": 2900
+    },
+    "train.jsonl": {
+      "sha256": "27f16af4a050d06de710f89c2e77fe1b9366ec46702a14b070210d54e13ba418",
+      "lines": 23200,
+      "records": 23200
+    },
+    "valid.jsonl": {
+      "sha256": "ce89bd7fc9c42eded74b38b97e1c3d31c3a7c8bbc7efe3a2d2517eeb7a623ba5",
+      "lines": 2900,
+      "records": 2900
+    }
+  }
+}

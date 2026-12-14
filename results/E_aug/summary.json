@@ -1,0 +1,13 @@
+{
+  "best_epoch": 4,
+  "valid_macro_f1": 0.6047057833545375,
+  "optimizer_steps": 8700,
+  "parameters": 102269955,
+  "training_questions": 23200,
+  "validation_questions": 2900,
+  "eligible_for_augmentation": 3967,
+  "eligible_fraction": 0.17099137931034483,
+  "augmentation_probability": 0.5,
+  "mean_epoch_seconds": 1541.7890478680008,
+  "peak_cuda_mib": null
+}

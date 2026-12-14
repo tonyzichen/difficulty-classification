@@ -1,0 +1,261 @@
+{
+  "raw_count": 36761,
+  "status_counts": {
+    "kept": 29000,
+    "excluded": 7754,
+    "merged": 1,
+    "pending": 6
+  },
+  "by_source": {
+    "CJEval": {
+      "raw_count": 26136,
+      "status_counts": {
+        "kept": 25811,
+        "excluded": 325
+      },
+      "reasons": {
+        "missing_options": 88,
+        "incomplete_options": 50,
+        "figure_reference": 98,
+        "conflicting_option_text": 82,
+        "answer_option_missing": 4,
+        "ambiguous_inline_annotation": 1,
+        "missing_material": 1,
+        "empty_question": 1
+      },
+      "warnings": {
+        "fewer_than_four_options": 330,
+        "inline_annotation_removed": 2,
+        "long_question": 39,
+        "figure_reference_with_text_data": 3
+      },
+      "after_image_metadata": 26136,
+      "after_explicit_images": 26136
+    },
+    "EduQS": {
+      "raw_count": 600,
+      "status_counts": {
+        "excluded": 600
+      },
+      "reasons": {
+        "question_image_metadata": 600
+      },
+      "warnings": {
+        "grade_filename_conflict": 300
+      },
+      "after_image_metadata": 0,
+      "after_explicit_images": 0
+    },
+    "K12": {
+      "raw_count": 10025,
+      "status_counts": {
+        "excluded": 6829,
+        "kept": 3189,
+        "merged": 1,
+        "pending": 6
+      },
+      "reasons": {
+        "question_image_metadata": 6093,
+        "question_image_inline": 243,
+        "incomplete_options": 421,
+        "conflicting_option_text": 32,
+        "duplicate": 1,
+        "figure_reference": 15,
+        "answer_option_missing": 16,
+        "empty_question": 1,
+        "difficulty_conflict": 6,
+        "missing_options": 8
+      },
+      "warnings": {
+        "fewer_than_four_options": 19,
+        "figure_reference_with_text_data": 1,
+        "long_question": 1
+      },
+      "after_image_metadata": 3932,
+      "after_explicit_images": 3689
+    }
+  },
+  "warnings": {
+    "fewer_than_four_options": 349,
+    "inline_annotation_removed": 2,
+    "long_question": 40,
+    "figure_reference_with_text_data": 4,
+    "grade_filename_conflict": 300
+  },
+  "option_exclusions": {
+    "missing_options": 96,
+    "incomplete_options": 471,
+    "conflicting_option_text": 114,
+    "answer_option_missing": 20
+  },
+  "splits": {
+    "train": {
+      "count": 23200,
+      "groups": 23192,
+      "label_counts": {
+        "中等": 9903,
+        "困难": 2233,
+        "简单": 11064
+      },
+      "source_counts": {
+        "CJEval": 20649,
+        "K12": 2551
+      },
+      "stage_counts": {
+        "初中": 21637,
+        "高中": 1563
+      },
+      "content_chars": {
+        "min": 3,
+        "median": 63.0,
+        "max": 3528
+      },
+      "input_chars": {
+        "min": 21,
+        "median": 122.0,
+        "max": 3544
+      }
+    },
+    "valid": {
+      "count": 2900,
+      "groups": 2896,
+      "label_counts": {
+        "中等": 1238,
+        "简单": 1383,
+        "困难": 279
+      },
+      "source_counts": {
+        "CJEval": 2581,
+        "K12": 319
+      },
+      "stage_counts": {
+        "初中": 2704,
+        "高中": 196
+      },
+      "content_chars": {
+        "min": 5,
+        "median": 64.0,
+        "max": 3136
+      },
+      "input_chars": {
+        "min": 23,
+        "median": 122.0,
+        "max": 3152
+      }
+    },
+    "test": {
+      "count": 2900,
+      "groups": 2896,
+      "label_counts": {
+        "简单": 1383,
+        "困难": 279,
+        "中等": 1238
+      },
+      "source_counts": {
+        "CJEval": 2581,
+        "K12": 319
+      },
+      "stage_counts": {
+        "初中": 2704,
+        "高中": 196
+      },
+      "content_chars": {
+        "min": 7,
+        "median": 62.0,
+        "max": 3069
+      },
+      "input_chars": {
+        "min": 21,
+        "median": 118.5,
+        "max": 3085
+      }
+    }
+  },
+  "duplicate_pairs": {
+    "shared_material": 12,
+    "exact": 4,
+    "near": 6
+  },
+  "pending_near_pairs": 6,
+  "k12_score_by_subject_and_raw_difficulty": {
+    "化学": {
+      "easy": {
+        "count": 293,
+        "min": 0.7,
+        "median": 0.78,
+        "max": 0.94
+      },
+      "hard": {
+        "count": 23,
+        "min": 0.15,
+        "median": 0.15,
+        "max": 0.29
+      },
+      "medium": {
+        "count": 237,
+        "min": 0.53,
+        "median": 0.65,
+        "max": 0.68
+      },
+      "medium-hard": {
+        "count": 206,
+        "min": 0.3,
+        "median": 0.4,
+        "max": 0.49
+      }
+    },
+    "数学": {
+      "easy": {
+        "count": 460,
+        "min": 0.78,
+        "median": 0.78,
+        "max": 0.94
+      },
+      "hard": {
+        "count": 125,
+        "min": 0.15,
+        "median": 0.15,
+        "max": 0.15
+      },
+      "medium": {
+        "count": 623,
+        "min": 0.53,
+        "median": 0.65,
+        "max": 0.65
+      },
+      "medium-hard": {
+        "count": 869,
+        "min": 0.34,
+        "median": 0.4,
+        "max": 0.49
+      }
+    },
+    "物理": {
+      "easy": {
+        "count": 197,
+        "min": 0.78,
+        "median": 0.78,
+        "max": 0.9
+      },
+      "hard": {
+        "count": 5,
+        "min": 0.15,
+        "median": 0.15,
+        "max": 0.27
+      },
+      "medium": {
+        "count": 86,
+        "min": 0.65,
+        "median": 0.65,
+        "max": 0.65
+      },
+      "medium-hard": {
+        "count": 72,
+        "min": 0.3,
+        "median": 0.4,
+        "max": 0.45
+      }
+    }
+  },
+  "k12_score_order_issues": []
+}

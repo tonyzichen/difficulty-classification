@@ -1,0 +1,151 @@
+{
+  "overall": {
+    "count": 2900,
+    "accuracy": 0.4768965517241379,
+    "macro_f1": 0.21526967079150128,
+    "mae": 0.6193103448275862,
+    "qwk": 0.0,
+    "two_level_error_rate": 0.09620689655172414,
+    "hard_recall": 0.0,
+    "per_class": [
+      {
+        "label": "简单",
+        "precision": 0.4768965517241379,
+        "recall": 1.0,
+        "f1": 0.6458090123745038,
+        "support": 1383
+      },
+      {
+        "label": "中等",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1238
+      },
+      {
+        "label": "困难",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 279
+      }
+    ],
+    "confusion": [
+      [
+        1383,
+        0,
+        0
+      ],
+      [
+        1238,
+        0,
+        0
+      ],
+      [
+        279,
+        0,
+        0
+      ]
+    ]
+  },
+  "by_source": {
+    "CJEval": {
+      "count": 2581,
+      "accuracy": 0.4990313831848121,
+      "macro_f1": 0.2219350392004825,
+      "mae": 0.5586981790003874,
+      "qwk": 0.0,
+      "two_level_error_rate": 0.057729562185199534,
+      "hard_recall": 0.0,
+      "per_class": [
+        {
+          "label": "简单",
+          "precision": 0.4990313831848121,
+          "recall": 1.0,
+          "f1": 0.6658051176014474,
+          "support": 1288
+        },
+        {
+          "label": "中等",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1144
+        },
+        {
+          "label": "困难",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 149
+        }
+      ],
+      "confusion": [
+        [
+          1288,
+          0,
+          0
+        ],
+        [
+          1144,
+          0,
+          0
+        ],
+        [
+          149,
+          0,
+          0
+        ]
+      ]
+    },
+    "K12": {
+      "count": 319,
+      "accuracy": 0.29780564263322884,
+      "macro_f1": 0.15297906602254427,
+      "mae": 1.109717868338558,
+      "qwk": 0.0,
+      "two_level_error_rate": 0.40752351097178685,
+      "hard_recall": 0.0,
+      "per_class": [
+        {
+          "label": "简单",
+          "precision": 0.29780564263322884,
+          "recall": 1.0,
+          "f1": 0.45893719806763283,
+          "support": 95
+        },
+        {
+          "label": "中等",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 94
+        },
+        {
+          "label": "困难",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 130
+        }
+      ],
+      "confusion": [
+        [
+          95,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          0
+        ],
+        [
+          130,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

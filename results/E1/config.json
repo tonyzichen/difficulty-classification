@@ -1,0 +1,18 @@
+{
+  "model": {
+    "family": "textcnn",
+    "attention": false,
+    "dropout": 0.3
+  },
+  "max_length": 256,
+  "batch_size": 32,
+  "accumulation": 1,
+  "epochs": 20,
+  "patience": 5,
+  "backbone_lr": 0.001,
+  "head_lr": 0.001,
+  "weight_decay": 0.0001,
+  "schedule": "cosine",
+  "warmup": 0.0,
+  "seed": 42
+}

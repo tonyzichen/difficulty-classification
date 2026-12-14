@@ -1,0 +1,8 @@
+{
+  "family": "textcnn",
+  "attention": false,
+  "dropout": 0.3,
+  "vocab_size": 17765,
+  "pad_id": 0,
+  "max_length": 256
+}

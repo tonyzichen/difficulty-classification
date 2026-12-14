@@ -1,0 +1,21 @@
+{
+  "model": {
+    "family": "bert",
+    "attention": false,
+    "dropout": 0.1,
+    "model_name": "google-bert/bert-base-chinese"
+  },
+  "max_length": 256,
+  "batch_size": 8,
+  "accumulation": 2,
+  "epochs": 6,
+  "patience": 0,
+  "backbone_lr": 2e-05,
+  "head_lr": 0.0001,
+  "alpha_lr": 0.01,
+  "weight_decay": 0.01,
+  "schedule": "linear",
+  "warmup": 0.1,
+  "augmentation_epochs": 6,
+  "seed": 42
+}
