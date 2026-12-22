@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-10",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "device": "cpu",
+  "modelVersion": "difficulty-ff6ea2bff900794203a1dab12a80a4a884943ba70c4e3ecf8be984b4f9fbf00a",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "4.57.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "httpx": "0.29.0"
+  },
+  "startup_including_warmup_ms": 4389.76,
+  "checks": [
+    "real_tcp_http",
+    "single_prediction_parity",
+    "batch_prediction_parity",
+    "authentication",
+    "invalid_request",
+    "partial_result"
+  ],
+  "measurements": [
+    {
+      "input": "short",
+      "questions": 1,
+      "http_ms": [
+        30.72,
+        25.86,
+        27.83
+      ]
+    },
+    {
+      "input": "short",
+      "questions": 8,
+      "http_ms": [
+        76.41,
+        77.72,
+        64.95
+      ]
+    },
+    {
+      "input": "short",
+      "questions": 32,
+      "http_ms": [
+        251.5,
+        219.26,
+        229.46
+      ]
+    },
+    {
+      "input": "long_256_tokens",
+      "questions": 1,
+      "http_ms": [
+        70.41,
+        81.28,
+        57.53
+      ]
+    },
+    {
+      "input": "long_256_tokens",
+      "questions": 8,
+      "http_ms": [
+        406.76,
+        413.98,
+        453.41
+      ]
+    },
+    {
+      "input": "long_256_tokens",
+      "questions": 32,
+      "http_ms": [
+        1672.88,
+        1801.25,
+        1529.53
+      ]
+    }
+  ],
+  "note": "本机顺序请求，每组仅 3 次；不是并发压测或 P95，不代表生产设备耗时。"
+}
