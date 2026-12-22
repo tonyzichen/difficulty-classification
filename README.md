@@ -27,6 +27,7 @@ python -m pip install -r requirements.txt
 
 E3 的准确率为 **85.03%**，Macro-F1 为 **89.21%**。
 
+逐题预测、整体指标和分来源指标保存在 `results/` 下。查看 [结果报告](results/report.md)、[八组指标汇总](results/comparison.csv) 和 [模型对比图](results/figures/F5_comparison.png)。
 
 ## HTTP 推理服务
 
