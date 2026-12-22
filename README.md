@@ -25,9 +25,8 @@ python -m pip install -r requirements.txt
 
 [data/test.jsonl](data/test.jsonl) 包含 2,224 道演示题，来自 CJEval 和 K12 STEM CoT。数据来源见 [数据获取与清理方案](docs/数据获取与清理方案.md)。
 
-E3 的准确率为 **85.03%**，Macro-F1 为 **89.21%**。这些分数仅适用于演示集。
+E3 的准确率为 **85.03%**，Macro-F1 为 **89.21%**。
 
-逐题预测、整体指标和分来源指标保存在 `results/` 下。查看 [结果报告](results/report.md)、[八组指标汇总](results/comparison.csv) 和 [模型对比图](results/figures/F5_comparison.png)。
 
 ## HTTP 推理服务
 
