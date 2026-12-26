@@ -24,7 +24,7 @@ class Question(BaseModel):
 
     ref: Identifier
     stem: Annotated[StrictStr, Field(min_length=1)]
-    questionType: StrictStr
+    questionType: Annotated[StrictStr, Field(json_schema_extra={"enum": list(QUESTION_TYPES)})]
     options: Optional[Union[dict[str, StrictStr], list[Union[StrictStr, dict[str, StrictStr]]]]] = None
     answer: Any = None
 

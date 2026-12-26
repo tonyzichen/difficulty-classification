@@ -1,10 +1,10 @@
-# 智卷有方难度推理 HTTP 服务
+# 智卷有方难度推理服务
 
 Python 服务实现《10.国赛技术优化方案》第 3.2 节接口，使用本仓库训练得到的模型判断纯文本题目难度。默认加载 E3，不提供判重接口，不改变智卷有方的业务审核或降级流程。
 
 ## 安装与启动
 
-在仓库根目录执行，建议 Python 3.11 或更高版本；HTTP 服务的类型声明也兼容 Python 3.9。使用 Python 3.9 时，让 pip 按解释器版本选择兼容的依赖发行版，不要直接复制其他 Python 版本的 site-packages。按目标设备先安装 PyTorch，再安装服务依赖；模型加载不需要下载基座权重，但须保留完整的 `best/` 目录（包括 tokenizer）。
+在仓库根目录执行。MCP 使用官方 Python SDK `mcp==2.4.0`，要求 Python 3.11 或更高版本。Python 3.9 和 3.10 仍可用相同入口启动 REST 和健康检查。按目标设备先安装 PyTorch，再安装服务依赖。推理须提供完整的 `best/` 目录（E3 包含 tokenizer），可通过 `DIFFICULTY_CHECKPOINT` 指定路径。[Python MCP SDK 2.4.0](https://pypi.org/project/mcp/2.4.0/)
 
 ```bash
 python3 -m venv .venv
@@ -38,9 +38,9 @@ python -m web.serve
 | `DIFFICULTY_MAX_QUESTIONS` | `32` | 单请求题目数量上限 |
 | `DIFFICULTY_MAX_BODY_BYTES` | `1048576` | 请求体实际字节数上限，超限返回 413 |
 
-每个服务进程只加载一个模型实例，同一时间执行一次推理；一次请求内使用张量批处理。推理在线程中执行，健康检查不会被前向计算阻塞。并发推理返回 429 和 `Retry-After: 1`，没有推理等待队列。使用上述入口启动单进程；不要额外设置多 worker 或自动重载，以免重复占用模型内存。生产环境用 systemd 等进程管理器负责启动和重启，工作目录设置为仓库根目录。
+REST 和 MCP 共用一个模型实例和一把进程内推理锁。一次请求内使用张量批处理，推理在线程中执行，健康检查仍可响应。锁已被占用时，REST 返回 HTTP 429 和 `Retry-After: 1`，MCP 工具返回 `MODEL_BUSY`。使用上述入口启动单进程，生产环境可用 systemd 管理进程，工作目录设置为仓库根目录。
 
-## 接口
+## REST 接口
 
 `POST /v1/question-difficulty`，请求头：
 
@@ -102,6 +102,67 @@ curl --fail-with-body http://127.0.0.1:8000/v1/question-difficulty \
 
 `GET /health/live` 返回 `{"status":"live"}`；`GET /health/ready` 在模型就绪时返回 `status: ready` 和 `modelVersion`，否则 HTTP 503。健康检查不需要 Token。交互式契约文档位于 `/docs`，可通过 Authorize 填入 Bearer Token 测试；外网代理仅开放所需路径。
 
+## MCP 接口
+
+调用地址为 `http://127.0.0.1:8000/mcp`，正式部署使用 `https://difficulty.example.com/mcp`。服务使用 Streamable HTTP，可协商协议 `2025-11-25`。每个请求都要发送 `Authorization: Bearer <DIFFICULTY_TOKEN>`，限额使用相同的 `DIFFICULTY_MAX_BODY_BYTES`。该地址面向后端调用，带 `Origin` 的请求返回 403。服务采用无状态 JSON 响应，初始化响应不分配 `Mcp-Session-Id`，独立的 GET 事件流返回 405。[Streamable HTTP 规范](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+
+智卷有方使用 Java MCP SDK `io.modelcontextprotocol.sdk:mcp:0.18.3` 时，通过 `HttpClientStreamableHttpTransport` 配置地址和请求头。SDK 会发送初始化消息和后续协议头。[Java MCP SDK 0.18.3](https://github.com/modelcontextprotocol/java-sdk/releases/tag/v0.18.3)
+
+```java
+var transport = HttpClientStreamableHttpTransport.builder("https://difficulty.example.com")
+    .endpoint("/mcp")
+    .requestBuilder(HttpRequest.newBuilder().header("Authorization", "Bearer " + token))
+    .build();
+try (var client = McpClient.sync(transport).build()) {
+    var protocolVersion = client.initialize().protocolVersion();
+    var tools = client.listTools().tools();
+    var result = client.callTool(new McpSchema.CallToolRequest("classify_question_difficulty", Map.of(
+        "requestId", "demo-1", "questions", List.of(Map.of(
+            "ref", "q-1", "stem", "计算 1 + 1。", "questionType", "CALCULATION")))));
+    // 判断 result.isError() 后读取 result.structuredContent() 或错误文本。
+}
+```
+
+也可用下列 JSON-RPC 请求检查服务。示例使用合成题目，凭据从环境变量读取。
+
+```bash
+mcp_post() {
+  curl --silent --show-error --fail-with-body http://127.0.0.1:8000/mcp \
+    -H "Authorization: Bearer $DIFFICULTY_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -H 'Accept: application/json, text/event-stream' "$@"
+}
+
+mcp_post -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"difficulty-demo","version":"1"}}}'
+# 使用 initialize 返回的 result.protocolVersion 作为后续请求头。
+mcp_post -H 'MCP-Protocol-Version: 2025-11-25' \
+  -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+mcp_post -H 'MCP-Protocol-Version: 2025-11-25' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+mcp_post -H 'MCP-Protocol-Version: 2025-11-25' \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"classify_question_difficulty","arguments":{"requestId":"demo-1","questions":[{"ref":"q-1","stem":"计算 1 + 1。","questionType":"CALCULATION"}]}}}'
+```
+
+`tools/call` 的 `arguments` 直接使用 REST 请求对象，`questions` 可含一题或多题。成功响应的 `result.structuredContent` 与 REST 响应字段一致，`result.content[0].text` 也提供相同的 JSON。预测值和版本在下面仅作示意。
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "isError": false,
+    "structuredContent": {
+      "requestId": "demo-1",
+      "modelVersion": "difficulty-<sha256>",
+      "results": [{"ref": "q-1", "difficulty": "EASY", "confidence": 0.83}]
+    },
+    "content": [{"type": "text", "text": "{\"requestId\":\"demo-1\",\"modelVersion\":\"difficulty-<sha256>\",\"results\":[{\"ref\":\"q-1\",\"difficulty\":\"EASY\",\"confidence\":0.83}]}"}]
+  }
+}
+```
+
+部分题目被跳过时仍返回成功，按 `ref` 关联结果。工具执行错误通过 HTTP 200 返回 `result.isError: true`，解析 `result.content[0].text` 中的 JSON，例如 `{"code":"MODEL_BUSY","message":"模型繁忙，请稍后重试"}`。稳定错误码有 `INVALID_REQUEST`、`TOO_MANY_QUESTIONS`、`NO_VALID_QUESTIONS`、`MODEL_BUSY` 和 `MODEL_UNAVAILABLE`。鉴权失败、请求体超限分别返回 HTTP 401、413，JSON-RPC 消息错误通过 `error` 返回。
+
 ## HTTPS 及智卷有方配置
 
 下面是 Nginx 已具备证书时的 server 配置片段，需替换域名和证书路径。代理与 Python 服务部署于同一主机，Python 保持回环监听：
@@ -116,6 +177,16 @@ server {
     location = /v1/question-difficulty {
         client_max_body_size 1m;
         proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Authorization $http_authorization;
+        proxy_set_header Host $host;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 10s;
+        access_log off;
+    }
+    location = /mcp {
+        client_max_body_size 1m;
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
         proxy_set_header Authorization $http_authorization;
         proxy_set_header Host $host;
         proxy_connect_timeout 3s;
@@ -149,10 +220,12 @@ python -m pip install -r web/tests/requirements.txt
 python -m unittest discover -s web/tests -v
 python -m unittest discover -s tests -v
 
-# 加载真实模型，启动随机回环端口，测试结束自动关闭服务。
+# 加载 checkpoint，启动随机回环端口并在测试结束后自动关闭服务。
 python -m web.tests.smoke --device cpu
 # 可用 --checkpoint 指定其他模型，--output 指定 JSON 报告路径。
 ```
+
+2026-12-24 在 macOS arm64、Python `3.12.16`、Python MCP SDK `2.4.0` 下，33 项 Web 测试（24 项原有测试和 9 项 MCP 测试）及 4 项原有预处理测试通过。用临时 TextCNN checkpoint 在 CPU 上跑通 TCP 冒烟测试，单题、批量和部分结果的 `requestId`、模型版本、题目 `ref`、难度和置信度与 REST 一致。OpenJDK `17.0.21` 上使用 Java MCP SDK `0.18.3` 连接同一启动入口，实测协商 `2025-11-25`，工具发现、成功与失败结果解析、无效凭据拒绝均通过。仓库当前缺少正式 E3 checkpoint，本次实测使用合成题目和临时权重。
 
 2026-12-10，本机 macOS arm64、Python 3.12、CPU 下，20 项服务测试和 4 项原有预处理测试通过。真实 E3 TCP HTTP 测试核对单题及批量结果与原有 `src.predict.predict` 一致（置信度误差小于 0.0001），验证鉴权、无效请求及部分题目跳过。完整环境和三次测量原值见 [CPU 验证记录](validation-cpu.json)。
 

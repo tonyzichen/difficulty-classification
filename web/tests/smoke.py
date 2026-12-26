@@ -1,10 +1,11 @@
-"""启动真实 E3 TCP 服务，核对单题预测一致性并记录小样本耗时。"""
+"""加载 checkpoint 并启动 TCP 服务，核对预测一致性并记录 REST 小样本耗时。"""
 
 import argparse
 import json
 import platform
 import secrets
 import socket
+import sys
 import threading
 from dataclasses import replace
 from datetime import datetime
@@ -31,6 +32,53 @@ EXAMPLES = [
     {"stem": "判断正误：所有偶数都能被 2 整除。", "questionType": "TRUE_FALSE"},
     {"stem": "解释光合作用的基本过程及其对生态系统的意义。", "questionType": "SHORT_ANSWER"},
 ]
+
+
+def verify_mcp(client, headers, partial):
+    mcp_headers = {**headers, "Accept": "application/json, text/event-stream"}
+    protocol_version = "2025-11-25"
+
+    def rpc(method, params=None, request_id=None):
+        message = {"jsonrpc": "2.0", "method": method}
+        if params is not None:
+            message["params"] = params
+        if request_id is not None:
+            message["id"] = request_id
+        return client.post("/mcp", headers=mcp_headers, json=message)
+
+    assert client.post("/mcp", json={}).status_code == 401
+    initialized = rpc("initialize", {
+        "protocolVersion": protocol_version, "capabilities": {},
+        "clientInfo": {"name": "difficulty-smoke", "version": "1"},
+    }, request_id=1)
+    assert initialized.status_code == 200
+    negotiated = initialized.json()["result"]["protocolVersion"]
+    assert negotiated == protocol_version
+    mcp_headers["MCP-Protocol-Version"] = negotiated
+    assert rpc("notifications/initialized").status_code == 202
+    tools = rpc("tools/list", request_id=2).json()["result"]["tools"]
+    tool_name = "classify_question_difficulty"
+    assert [tool["name"] for tool in tools] == [tool_name]
+
+    single = {"requestId": "mcp-single", "questions": [{"ref": "q-0", **EXAMPLES[0]}]}
+    batch = {"requestId": "mcp-batch", "questions": [
+        {"ref": f"q-{index}", **example} for index, example in enumerate(EXAMPLES)
+    ]}
+    for request_id, arguments in enumerate((single, batch, partial), start=3):
+        rest = client.post("/v1/question-difficulty", headers=headers, json=arguments)
+        mcp = rpc("tools/call", {"name": tool_name, "arguments": arguments}, request_id=request_id)
+        assert rest.status_code == mcp.status_code == 200
+        result = mcp.json()["result"]
+        assert not result.get("isError", False)
+        actual, expected = result["structuredContent"], rest.json()
+        assert actual["requestId"] == expected["requestId"]
+        assert actual["modelVersion"] == expected["modelVersion"]
+        assert [(item["ref"], item["difficulty"]) for item in actual["results"]] == [
+            (item["ref"], item["difficulty"]) for item in expected["results"]
+        ]
+        for received, reference in zip(actual["results"], expected["results"]):
+            assert abs(received["confidence"] - reference["confidence"]) < 1e-6
+    return negotiated
 
 
 def main():
@@ -92,14 +140,16 @@ def main():
                                 assert item["difficulty"] == LABELS[reference["difficulty"]]
                                 assert abs(item["confidence"] - max(reference["probabilities"].values())) < 1e-4
                     measurements.append({"input": kind, "questions": count, "http_ms": times})
-            response = client.post("/v1/question-difficulty", headers=headers, json={
+            partial = {
                 "requestId": "partial", "questions": [
                     {"ref": "image", "stem": "如图所示的电路中，求电流大小。", "questionType": "CALCULATION"},
                     {"ref": "valid", **EXAMPLES[1]},
                 ],
-            })
+            }
+            response = client.post("/v1/question-difficulty", headers=headers, json=partial)
             assert response.status_code == 200
             assert [item["ref"] for item in response.json()["results"]] == ["valid"]
+            negotiated = verify_mcp(client, headers, partial) if sys.version_info >= (3, 11) else None
         report = {
             "date": datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat(),
             "platform": platform.platform(), "python": platform.python_version(),
@@ -111,6 +161,11 @@ def main():
             "measurements": measurements,
             "note": "本机顺序请求，每组仅 3 次；不是并发压测或 P95，不代表生产设备耗时。",
         }
+        if negotiated is not None:
+            report["packages"]["mcp"] = version("mcp")
+            report["mcpProtocolVersion"] = negotiated
+            report["checks"].extend(["mcp_initialization", "mcp_tool_discovery", "mcp_authentication",
+                                     "mcp_rest_payload_parity"])
         output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             args.output.write_text(output, encoding="utf-8")
